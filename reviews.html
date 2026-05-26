@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Reviews — MyCoin</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+
+<body class="reviews-page">
+
+  <header class="header">
+    <nav class="navbar">
+      <div class="logo">MyCoin</div>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="launch.html">Launch</a>
+        <a href="reviews.html" class="nav-active">Reviews</a>
+      </div>
+      <button id="connectWalletBtn" class="wallet-btn">Connect Wallet</button>
+    </nav>
+  </header>
+
+  <main class="reviews-main">
+
+    <section class="reviews-hero">
+      <div class="reviews-badge">★ COMMUNITY REVIEWS</div>
+      <h1 class="reviews-title">What creators say about <span>MyCoin</span></h1>
+      <p class="reviews-subtitle">Thousands of creators are launching tokens on Solana with MyCoin every week.</p>
+    </section>
+
+    <section class="reviews-stats">
+      <div class="reviews-stat-card">
+        <div class="reviews-stat-value">4.9/5</div>
+        <div class="reviews-stat-label">Average Rating</div>
+      </div>
+      <div class="reviews-stat-card">
+        <div class="reviews-stat-value">12k+</div>
+        <div class="reviews-stat-label">Tokens Launched</div>
+      </div>
+      <div class="reviews-stat-card">
+        <div class="reviews-stat-value">98%</div>
+        <div class="reviews-stat-label">Positive Reviews</div>
+      </div>
+    </section>
+
+    <section class="review-form-wrapper">
+      <h3 style="margin-bottom: 15px; font-weight: 600;">Share your experience</h3>
+      <form class="review-form">
+        <input type="text" class="review-input" placeholder="Your Name" required />
+        <select class="review-select" required>
+          <option value="5">★★★★★ (5/5)</option>
+          <option value="4">★★★★☆ (4/5)</option>
+          <option value="3">★★★☆☆ (3/5)</option>
+          <option value="2">★★☆☆☆ (2/5)</option>
+          <option value="1">★☆☆☆☆ (1/5)</option>
+        </select>
+        <textarea class="review-textarea" placeholder="Your review..." required></textarea>
+        <button type="submit" class="review-submit-btn">Submit Review</button>
+      </form>
+    </section>
+
+    <section class="reviews-grid">
+
+      <article class="review-card">
+        <div class="review-card-header">
+          <div class="review-user">
+            <img src="https://i.pravatar.cc/100?img=12" alt="Alex Carter" class="review-avatar" />
+            <div class="review-user-info">
+              <h4>Alex Carter</h4>
+              <span class="review-date">2 days ago</span>
+            </div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+        </div>
+        <p class="review-text">
+          Super smooth launch experience. The UI feels premium and the wallet integration worked instantly.
+        </p>
+        <div class="review-footer">
+          <span class="review-badge">Verified Creator</span>
+        </div>
+      </article>
+
+      <article class="review-card">
+        <div class="review-card-header">
+          <div class="review-user">
+            <img src="https://i.pravatar.cc/100?img=22" alt="Sarah Kim" class="review-avatar" />
+            <div class="review-user-info">
+              <h4>Sarah Kim</h4>
+              <span class="review-date">5 days ago</span>
+            </div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+        </div>
+        <p class="review-text">
+          Finally a Solana launcher that looks modern and actually feels easy to use.
+        </p>
+        <div class="review-footer">
+          <span class="review-badge">Verified Creator</span>
+        </div>
+      </article>
+
+      <article class="review-card">
+        <div class="review-card-header">
+          <div class="review-user">
+            <img src="https://i.pravatar.cc/100?img=31" alt="Jason Miller" class="review-avatar" />
+            <div class="review-user-info">
+              <h4>Jason Miller</h4>
+              <span class="review-date">1 week ago</span>
+            </div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+        </div>
+        <p class="review-text">
+          Token launched in under one minute. Way cleaner than most meme coin launchers.
+        </p>
+        <div class="review-footer">
+          <span class="review-badge">Verified Creator</span>
+        </div>
+      </article>
+
+    </section>
+
+    <section class="reviews-cta">
+      <div class="reviews-cta-box">
+        <h2>Ready to launch your own token?</h2>
+        <p>Create your meme coin on Solana in just a few clicks.</p>
+        <a href="launch.html" class="reviews-launch-btn">🚀 Launch Now</a>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>

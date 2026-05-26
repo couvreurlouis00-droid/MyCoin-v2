@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Launch — MyCoin</title>
+
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ====== LAUNCH PAGE ====== */
+
+    .launch-page {
+      min-height: 100vh;
+      background: linear-gradient(160deg, #0a0015 0%, #060010 50%, #000000 100%);
+    }
+
+    /* ---- PAGE HEADER ---- */
+    .launch-hero {
+      text-align: center;
+      padding: 64px 20px 48px;
+    }
+
+    .launch-hero .label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(201,65,75,0.08);
+      border: 1px solid rgba(201,65,75,0.25);
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 0.72rem;
+      font-family: 'JetBrains Mono', monospace;
+      color: #c9414b;
+      letter-spacing: 0.1em;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .launch-hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .launch-hero h1 span {
+      background: linear-gradient(90deg, #4896ee, #c9414b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .launch-hero p {
+      color: #555;
+      font-size: 0.95rem;
+    }
+
+    /* ---- STEPPER ---- */
+    .stepper-wrapper {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 40px;
+      padding: 0 20px;
+    }
+
+    .stepper {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 14px;
+      padding: 8px 12px;
+    }
+
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #444;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.5px solid #333;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-family: 'JetBrains Mono', monospace;
+      flex-shrink: 0;
+      transition: all 0.3s;
+    }
+
+    .step.active {
+      background: rgba(72,150,238,0.1);
+      color: #4896ee;
+    }
+
+    .step.active .step-num {
+      border-color: #4896ee;
+      background: rgba(72,150,238,0.2);
+      color: #4896ee;
+    }
+
+    .step.done {
+      color: #14b964;
+    }
+
+    .step.done .step-num {
+      border-color: #14b964;
+      background: rgba(20,185,100,0.15);
+      color: #14b964;
+    }
+
+    .step-separator {
+      width: 24px;
+      height: 1px;
+      background: rgba(255,255,255,0.08);
+      margin: 0 2px;
+    }
+
+    /* ---- FORM WRAPPER ---- */
+    .form-wrapper {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 20px 100px;
+    }
+
+    /* ---- FORM PANELS ---- */
+    .form-panel {
+      display: none;
+      animation: panelIn 0.35s ease both;
+    }
+
+    .form-panel.active {
+      display: block;
+    }
+
+    @keyframes panelIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ---- SECTION TITLES ---- */
+    .panel-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #f0f0f0;
+    }
+
+    .panel-desc {
+      font-size: 0.82rem;
+      color: #444;
+      margin-bottom: 28px;
+    }
+
+    /* ---- FIELDS ---- */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .field-group label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-family: 'JetBrains Mono', monospace;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .field-required {
+      color: #c9414b;
+      font-size: 0.7rem;
+    }
+
+    .field-optional {
+      color: #333;
+      font-size: 0.65rem;
+      font-weight: 400;
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 13px 16px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      color: #e8e8e8;
+      font-size: 0.92rem;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .field-input::placeholder {
+      color: #333;
+    }
+
+    .field-input:focus {
+      border-color: rgba(72,150,238,0.45);
+      background: rgba(72,150,238,0.04);
+      box-shadow: 0 0 0 3px rgba(72,150,238,0.06);
+    }
+
+    .field-input:focus.invalid,
+    .field-input.invalid {
+      border-color: rgba(201,65,75,0.45);
+    }
+
+    .field-textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .field-hint {
+      font-size: 0.72rem;
+      color: #333;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* ---- TICKER PREFIX ---- */
+    .ticker-wrap {
+      position: relative;
+    }
+
+    .ticker-prefix {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #4896ee;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.92rem;
+      font-weight: 600;
+      pointer-events: none;
+    }
+
+    .ticker-wrap .field-input {
+      padding-left: 36px;
+    }
+
+    /* ---- IMAGE UPLOAD ---- */
+    .image-upload-zone {
+      border: 2px dashed rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 32px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      position: relative;
+      background: rgba(255,255,255,0.02);
+    }
+
+    .image-upload-zone:hover,
+    .image-upload-zone.drag-over {
+      border-color: rgba(72,150,238,0.4);
+      background: rgba(72,150,238,0.04);
+    }
+
+    .image-upload-zone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+
+    .upload-icon {
+      font-size: 2rem;
+      margin-bottom: 10px;
+      opacity: 0.3;
+    }
+
+    .upload-text {
+      font-size: 0.85rem;
+      color: #555;
+      margin-bottom: 6px;
+    }
+
+    .upload-hint {
+      font-size: 0.72rem;
+      color: #333;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .image-preview {
+      display: none;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .image-preview.visible {
+      display: flex;
+    }
+
+    .preview-thumb {
+      width: 72px;
+      height: 72px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 2px solid rgba(72,150,238,0.3);
+    }
+
+    .preview-info {
+      text-align: left;
+    }
+
+    .preview-name {
+      font-size: 0.85rem;
+      color: #ccc;
+      margin-bottom: 4px;
+    }
+
+    .preview-change {
+      font-size: 0.75rem;
+      color: #4896ee;
+      cursor: pointer;
+      text-decoration: underline;
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* ---- TWO COL ---- */
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    /* ---- SOCIAL FIELDS ---- */
+    .social-icon {
+      margin-right: 4px;
+    }
+
+    .social-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    /* ---- OPTIONS ---- */
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .option-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 14px;
+      padding: 16px 18px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .option-card:hover {
+      border-color: rgba(72,150,238,0.2);
+    }
+
+    .option-card.checked {
+      border-color: rgba(72,150,238,0.35);
+      background: rgba(72,150,238,0.04);
+    }
+
+    .option-checkbox {
+      width: 18px;
+      height: 18px;
+      border: 2px solid #333;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      transition: all 0.2s;
+    }
+
+    .option-card.checked .option-checkbox {
+      background: #4896ee;
+      border-color: #4896ee;
+    }
+
+    .option-checkbox::after {
+      content: '✓';
+      color: white;
+      font-size: 0.65rem;
+      font-weight: 700;
+      opacity: 0;
+      transition: opacity 0.15s;
+    }
+
+    .option-card.checked .option-checkbox::after {
+      opacity: 1;
+    }
+
+    .option-text {
+      flex: 1;
+    }
+
+    .option-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #ccc;
+      margin-bottom: 3px;
+    }
+
+    .option-desc {
+      font-size: 0.75rem;
+      color: #444;
+    }
+
+    .option-badge {
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-family: 'JetBrains Mono', monospace;
+      background: rgba(20,185,100,0.1);
+      border: 1px solid rgba(20,185,100,0.2);
+      color: #14b964;
+      margin-left: 6px;
+    }
+
+    /* ---- REVIEW CARD ---- */
+    .review-card {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .review-card-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 22px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .review-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(72,150,238,0.3), rgba(201,65,75,0.3));
+      border: 2px solid rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .review-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .review-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #f0f0f0;
+    }
+
+    .review-ticker {
+      font-size: 0.78rem;
+      color: #555;
+      font-family: 'JetBrains Mono', monospace;
+      margin-top: 2px;
+    }
+
+    .review-rows {
+      padding: 0 22px;
+    }
+
+    .review-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .review-row:last-child {
+      border-bottom: none;
+    }
+
+    .review-label {
+      font-size: 0.75rem;
+      color: #444;
+      font-family: 'JetBrains Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .review-value {
+      font-size: 0.85rem;
+      color: #999;
+      font-family: 'JetBrains Mono', monospace;
+      max-width: 260px;
+      text-align: right;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .review-value.green { color: #14b964; }
+    .review-value.blue  { color: #4896ee; }
+
+    /* ---- COST CARD ---- */
+    .cost-card {
+      background: rgba(201,65,75,0.04);
+      border: 1px solid rgba(201,65,75,0.15);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .cost-label {
+      font-size: 0.8rem;
+      color: #666;
+    }
+
+    .cost-amount {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #e8e8e8;
+    }
+
+    .cost-sol {
+      color: #c9414b;
+    }
+
+    /* ---- NAV BUTTONS ---- */
+    .form-nav {
+      display: flex;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .btn-back {
+      flex: 0 0 auto;
+      padding: 14px 24px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      color: #888;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .btn-back:hover {
+      background: rgba(255,255,255,0.07);
+      color: #ccc;
+    }
+
+    .btn-next {
+      flex: 1;
+      padding: 15px;
+      background: linear-gradient(90deg, #4896ee, #3a78be);
+      border: none;
+      border-radius: 12px;
+      color: white;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 0.02em;
+      box-shadow: 0 4px 20px rgba(72,150,238,0.2);
+    }
+
+    .btn-next:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 28px rgba(72,150,238,0.35);
+    }
+
+    .btn-launch {
+      background: linear-gradient(90deg, #c9414b, #a1343c);
+      box-shadow: 0 4px 20px rgba(201,65,75,0.25);
+    }
+
+    .btn-launch:hover {
+      box-shadow: 0 6px 28px rgba(201,65,75,0.45);
+    }
+
+    /* ---- SUCCESS ---- */
+    .success-panel {
+      display: none;
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .success-panel.active {
+      display: block;
+      animation: panelIn 0.4s ease both;
+    }
+
+    .success-icon {
+      font-size: 4rem;
+      margin-bottom: 20px;
+      animation: successBounce 0.6s cubic-bezier(0.36,0.07,0.19,0.97) both;
+    }
+
+    @keyframes successBounce {
+      0%  { transform: scale(0); }
+      60% { transform: scale(1.15); }
+      100%{ transform: scale(1); }
+    }
+
+    .success-panel h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .success-panel p {
+      color: #555;
+      margin-bottom: 32px;
+    }
+
+    .success-address {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: #4896ee;
+      margin-bottom: 32px;
+    }
+
+    /* ---- WALLET MODAL ---- */
+    .wallet-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(6px);
+      z-index: 500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wallet-modal-overlay.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    .wallet-modal {
+      background: #0e0018;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 32px;
+      max-width: 380px;
+      width: 90%;
+      animation: modalUp 0.3s ease both;
+    }
+
+    @keyframes modalUp {
+      from { opacity: 0; transform: translateY(24px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .wallet-modal h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .wallet-modal p {
+      color: #555;
+      font-size: 0.82rem;
+      margin-bottom: 24px;
+    }
+
+    .wallet-option {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 13px;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-bottom: 10px;
+      width: 100%;
+      text-align: left;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .wallet-option:hover {
+      border-color: rgba(72,150,238,0.35);
+      background: rgba(72,150,238,0.04);
+    }
+
+    .wallet-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .wallet-icon.phantom { background: linear-gradient(135deg, #ab9ff2, #7c5ce4); }
+    .wallet-icon.solflare { background: linear-gradient(135deg, #f2994a, #c87c2a); }
+
+    .wallet-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #e0e0e0;
+    }
+
+    .wallet-desc {
+      font-size: 0.72rem;
+      color: #555;
+      margin-top: 1px;
+    }
+
+    .wallet-modal-close {
+      display: block;
+      width: 100%;
+      margin-top: 16px;
+      padding: 11px;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 10px;
+      color: #555;
+      font-size: 0.82rem;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      transition: color 0.2s;
+    }
+
+    .wallet-modal-close:hover { color: #aaa; }
+
+    /* ---- TOAST ---- */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: rgba(20,185,100,0.15);
+      border: 1px solid rgba(20,185,100,0.35);
+      color: #14b964;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      z-index: 1000;
+      transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast.error {
+      background: rgba(201,65,75,0.15);
+      border-color: rgba(201,65,75,0.35);
+      color: #e05a62;
+    }
+
+    /* ---- CHAR COUNTER ---- */
+    .field-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .char-count {
+      font-size: 0.7rem;
+      color: #333;
+      font-family: 'JetBrains Mono', monospace;
+      margin-left: auto;
+    }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 600px) {
+      .field-row, .social-grid { grid-template-columns: 1fr; }
+      .stepper { overflow-x: auto; }
+      .step span:not(.step-num) { display: none; }
+    }
+  </style>
+</head>
+
+<body class="launch-page">
+
+  <!-- HEADER -->
+  <header class="header">
+    <nav class="navbar">
+      <div class="logo">MyCoin</div>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="launch.html" class="nav-active">Launch</a>
+        <a href="reviews.html">Reviews</a>
+      </div>
+      <button id="connectWalletBtn" class="wallet-btn">Connect Wallet</button>
+    </nav>
+  </header>
+
+  <!-- PAGE HEADER -->
+  <div class="launch-hero">
+    <div class="label">⚡ SOLANA · MYCOIN</div>
+    <h1>Launch your <span>meme coin</span></h1>
+    <p>No code. No presale. Live in under 2 minutes.</p>
+  </div>
+
+  <!-- STEPPER -->
+  <div class="stepper-wrapper">
+    <div class="stepper">
+      <div class="step active" data-step="1">
+        <div class="step-num">1</div>
+        <span>Identity</span>
+      </div>
+      <div class="step-separator"></div>
+      <div class="step" data-step="2">
+        <div class="step-num">2</div>
+        <span>Details</span>
+      </div>
+      <div class="step-separator"></div>
+      <div class="step" data-step="3">
+        <div class="step-num">3</div>
+        <span>Options</span>
+      </div>
+      <div class="step-separator"></div>
+      <div class="step" data-step="4">
+        <div class="step-num">4</div>
+        <span>Review</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORM WRAPPER -->
+  <div class="form-wrapper">
+
+    <!-- STEP 1 — IDENTITY -->
+    <div class="form-panel active" id="panel-1">
+      <div class="panel-title">Token Identity</div>
+      <div class="panel-desc">Define the core identity of your coin.</div>
+
+      <!-- IMAGE -->
+      <div class="field-group">
+        <label>Token Logo <span class="field-required">*</span></label>
+        <div class="image-upload-zone" id="uploadZone">
+          <input type="file" id="imageInput" accept="image/*" />
+          <div id="uploadPlaceholder">
+            <div class="upload-icon">🖼️</div>
+            <div class="upload-text">Drop your logo here, or click to browse</div>
+            <div class="upload-hint">PNG · JPG · WEBP · Max 2 MB</div>
+          </div>
+          <div class="image-preview" id="imagePreview">
+            <img class="preview-thumb" id="previewImg" src="" alt="preview" />
+            <div class="preview-info">
+              <div class="preview-name" id="previewName">logo.png</div>
+              <button class="preview-change" id="changeImg">Change image</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NAME -->
+      <div class="field-group">
+        <label>Token Name <span class="field-required">*</span></label>
+        <input type="text" class="field-input" id="tokenName" placeholder="DogeMoon" maxlength="32" required />
+        <div class="field-footer">
+          <div class="field-hint">The full name of your token</div>
+          <div class="char-count" id="nameCount">0/32</div>
+        </div>
+      </div>
+
+      <!-- TICKER -->
+      <div class="field-group">
+        <label>Ticker Symbol <span class="field-required">*</span></label>
+        <div class="ticker-wrap">
+          <span class="ticker-prefix">$</span>
+          <input type="text" class="field-input" id="tokenTicker" placeholder="DOGE" maxlength="10" style="text-transform:uppercase" required />
+        </div>
+        <div class="field-footer">
+          <div class="field-hint">3–10 characters, no spaces</div>
+          <div class="char-count" id="tickerCount">0/10</div>
+        </div>
+      </div>
+
+      <div class="form-nav">
+        <button class="btn-next" onclick="nextStep(1)">Continue → Details</button>
+      </div>
+    </div>
+
+    <!-- STEP 2 — DETAILS -->
+    <div class="form-panel" id="panel-2">
+      <div class="panel-title">Token Details</div>
+      <div class="panel-desc">Add a description and configure the supply.</div>
+
+      <!-- DESCRIPTION -->
+      <div class="field-group">
+        <label>Description <span class="field-required">*</span></label>
+        <textarea class="field-input field-textarea" id="tokenDesc" placeholder="Describe your meme coin... what's the story? what's the vibe?" maxlength="300" required></textarea>
+        <div class="field-footer">
+          <div class="field-hint">Max 300 characters</div>
+          <div class="char-count" id="descCount">0/300</div>
+        </div>
+      </div>
+
+      <!-- SUPPLY + DECIMALS -->
+      <div class="field-row">
+        <div class="field-group">
+          <label>Total Supply <span class="field-required">*</span></label>
+          <input type="number" class="field-input" id="tokenSupply" placeholder="1 000 000 000" value="1000000000" min="1" required />
+        </div>
+        <div class="field-group">
+          <label>Decimals <span class="field-required">*</span></label>
+          <input type="number" class="field-input" id="tokenDecimals" placeholder="6" value="6" min="0" max="18" required />
+          <div class="field-hint">Standard: 6 or 9</div>
+        </div>
+      </div>
+
+      <div class="form-nav">
+        <button class="btn-back" onclick="prevStep(2)">← Back</button>
+        <button class="btn-next" onclick="nextStep(2)">Continue → Socials</button>
+      </div>
+    </div>
+
+    <!-- STEP 3 — SOCIALS & OPTIONS -->
+    <div class="form-panel" id="panel-3">
+      <div class="panel-title">Socials & Options</div>
+      <div class="panel-desc">Links and on-chain security settings.</div>
+
+      <!-- SOCIALS -->
+      <div class="social-grid" style="margin-bottom:18px">
+        <div class="field-group">
+          <label><span class="social-icon">𝕏</span> Twitter <span class="field-optional">optional</span></label>
+          <input type="url" class="field-input" id="tokenTwitter" placeholder="https://x.com/..." />
+        </div>
+        <div class="field-group">
+          <label>✈️ Telegram <span class="field-optional">optional</span></label>
+          <input type="url" class="field-input" id="tokenTelegram" placeholder="https://t.me/..." />
+        </div>
+        <div class="field-group">
+          <label>🌐 Website <span class="field-optional">optional</span></label>
+          <input type="url" class="field-input" id="tokenWebsite" placeholder="https://mycoin.wtf" />
+        </div>
+        <div class="field-group">
+          <label>💬 Discord <span class="field-optional">optional</span></label>
+          <input type="url" class="field-input" id="tokenDiscord" placeholder="https://discord.gg/..." />
+        </div>
+      </div>
+
+      <!-- OPTIONS -->
+      <div class="panel-title" style="font-size:0.95rem;margin-bottom:6px">Security Options</div>
+      <div class="panel-desc">Recommended for trust and safety.</div>
+
+      <div class="options-grid">
+        <div class="option-card" id="opt-mint" onclick="toggleOption(this,'mint')">
+          <div class="option-checkbox"></div>
+          <div class="option-text">
+            <div class="option-title">Revoke Mint Authority <span class="option-badge">RECOMMENDED</span></div>
+            <div class="option-desc">Prevents any new tokens from ever being minted. Increases investor trust.</div>
+          </div>
+        </div>
+        <div class="option-card" id="opt-freeze" onclick="toggleOption(this,'freeze')">
+          <div class="option-checkbox"></div>
+          <div class="option-text">
+            <div class="option-title">Revoke Freeze Authority <span class="option-badge">RECOMMENDED</span></div>
+            <div class="option-desc">Nobody can freeze wallets holding your token. Maximizes decentralization.</div>
+          </div>
+        </div>
+        <div class="option-card" id="opt-meta" onclick="toggleOption(this,'meta')">
+          <div class="option-checkbox"></div>
+          <div class="option-text">
+            <div class="option-title">Immutable Metadata</div>
+            <div class="option-desc">Locks the token name, symbol, and logo permanently on-chain.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-nav">
+        <button class="btn-back" onclick="prevStep(3)">← Back</button>
+        <button class="btn-next" onclick="nextStep(3)">Review & Launch →</button>
+      </div>
+    </div>
+
+    <!-- STEP 4 — REVIEW -->
+    <div class="form-panel" id="panel-4">
+      <div class="panel-title">Review Your Token</div>
+      <div class="panel-desc">Everything look right? You won't be able to change it after launch.</div>
+
+      <div class="review-card">
+        <div class="review-card-header">
+          <div class="review-avatar" id="reviewAvatar">🪙</div>
+          <div>
+            <div class="review-name" id="reviewName">—</div>
+            <div class="review-ticker" id="reviewTicker">$—</div>
+          </div>
+        </div>
+        <div class="review-rows">
+          <div class="review-row">
+            <div class="review-label">Description</div>
+            <div class="review-value" id="reviewDesc" style="max-width:200px;white-space:normal;text-align:right;font-size:0.78rem">—</div>
+          </div>
+          <div class="review-row">
+            <div class="review-label">Supply</div>
+            <div class="review-value" id="reviewSupply">—</div>
+          </div>
+          <div class="review-row">
+            <div class="review-label">Decimals</div>
+            <div class="review-value" id="reviewDecimals">—</div>
+          </div>
+          <div class="review-row">
+            <div class="review-label">Mint Authority</div>
+            <div class="review-value green" id="reviewMint">Kept</div>
+          </div>
+          <div class="review-row">
+            <div class="review-label">Freeze Authority</div>
+            <div class="review-value green" id="reviewFreeze">Kept</div>
+          </div>
+          <div class="review-row">
+            <div class="review-label">Metadata</div>
+            <div class="review-value" id="reviewMeta">Mutable</div>
+          </div>
+          <div class="review-row">
+            <div class="review-label">Network</div>
+            <div class="review-value blue">Solana Mainnet</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cost-card">
+        <div>
+          <div class="cost-label">Estimated cost</div>
+          <div style="font-size:0.7rem;color:#333;margin-top:2px">Network fees + account rent</div>
+        </div>
+        <div class="cost-amount">~0.05 <span class="cost-sol">SOL</span></div>
+      </div>
+
+      <div class="form-nav">
+        <button class="btn-back" onclick="prevStep(4)">← Edit</button>
+        <button class="btn-next btn-launch" onclick="launchToken()">🚀 Launch Token</button>
+      </div>
+    </div>
+
+    <!-- SUCCESS -->
+    <div class="success-panel" id="successPanel">
+      <div class="success-icon">🎉</div>
+      <h2>Token Launched!</h2>
+      <p>Your coin is now live on Solana mainnet.</p>
+      <div class="success-address" id="successAddress">
+        Loading address...
+      </div>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <a href="tokens.html" class="btn-next" style="display:inline-block;padding:14px 28px;border-radius:12px;font-size:0.9rem;font-weight:700;text-decoration:none;background:linear-gradient(90deg,#4896ee,#3a78be);color:white">View on Tokens →</a>
+        <button class="btn-back" onclick="resetForm()" style="padding:14px 24px">Launch Another</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* ============================================================
+       STATE
+    ============================================================ */
+    let currentStep = 1;
+    const totalSteps = 4;
+    const options = { mint: false, freeze: false, meta: false };
+    let walletAddress = null;
+    let imageDataUrl = null;
+
+    /* ============================================================
+       STEPPER
+    ============================================================ */
+    function goToStep(step) {
+      document.querySelectorAll('.form-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('panel-' + step)?.classList.add('active');
+      document.getElementById('successPanel')?.classList.remove('active');
+
+      document.querySelectorAll('.step').forEach(el => {
+        const s = parseInt(el.dataset.step);
+        el.classList.remove('active', 'done');
+        if (s === step) el.classList.add('active');
+        if (s < step)  el.classList.add('done');
+      });
+
+      currentStep = step;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function nextStep(from) {
+      if (!validateStep(from)) return;
+      if (from === totalSteps - 1) buildReview();
+      goToStep(from + 1);
+    }
+
+    function prevStep(from) {
+      goToStep(from - 1);
+    }
+
+    /* ============================================================
+       VALIDATION
+    ============================================================ */
+    function validateStep(step) {
+      if (step === 1) {
+        const name   = document.getElementById('tokenName').value.trim();
+        const ticker = document.getElementById('tokenTicker').value.trim();
+        if (!name)   { showToast('Token name is required', true); return false; }
+        if (!ticker) { showToast('Ticker symbol is required', true); return false; }
+        if (!/^[A-Za-z0-9]{1,10}$/.test(ticker)) {
+          showToast('Ticker: letters & numbers only, max 10', true); return false;
+        }
+        return true;
+      }
+      if (step === 2) {
+        const desc   = document.getElementById('tokenDesc').value.trim();
+        const supply = document.getElementById('tokenSupply').value;
+        if (!desc)   { showToast('Description is required', true); return false; }
+        if (!supply || supply <= 0) { showToast('Enter a valid supply', true); return false; }
+        return true;
+      }
+      return true;
+    }
+
+    /* ============================================================
+       REVIEW
+    ============================================================ */
+    function buildReview() {
+      const name     = document.getElementById('tokenName').value.trim();
+      const ticker   = document.getElementById('tokenTicker').value.trim().toUpperCase();
+      const desc     = document.getElementById('tokenDesc').value.trim();
+      const supply   = parseInt(document.getElementById('tokenSupply').value).toLocaleString();
+      const decimals = document.getElementById('tokenDecimals').value;
+
+      document.getElementById('reviewName').textContent    = name;
+      document.getElementById('reviewTicker').textContent  = '$' + ticker;
+      document.getElementById('reviewDesc').textContent    = desc;
+      document.getElementById('reviewSupply').textContent  = supply;
+      document.getElementById('reviewDecimals').textContent = decimals;
+      document.getElementById('reviewMint').textContent    = options.mint    ? 'Revoked ✓' : 'Kept';
+      document.getElementById('reviewFreeze').textContent  = options.freeze  ? 'Revoked ✓' : 'Kept';
+      document.getElementById('reviewMeta').textContent    = options.meta    ? 'Immutable ✓' : 'Mutable';
+      document.getElementById('reviewMint').className      = 'review-value ' + (options.mint   ? 'green' : '');
+      document.getElementById('reviewFreeze').className    = 'review-value ' + (options.freeze ? 'green' : '');
+      document.getElementById('reviewMeta').className      = 'review-value ' + (options.meta   ? 'blue'  : '');
+
+      const avatar = document.getElementById('reviewAvatar');
+      if (imageDataUrl) {
+        avatar.innerHTML = `<img src="${imageDataUrl}" alt="logo" />`;
+      } else {
+        avatar.textContent = ticker[0] || '🪙';
+      }
+    }
+
+    /* ============================================================
+       LAUNCH
+    ============================================================ */
+    async function launchToken() {
+      if (!walletAddress) {
+        showToast('Connect your wallet first', true);
+        openWalletModal();
+        return;
+      }
+
+      const btn = document.querySelector('.btn-launch');
+      btn.textContent = '⏳ Launching...';
+      btn.disabled = true;
+
+      // Simulate transaction (replace with real Solana SDK logic)
+      await sleep(2000);
+
+      const fakeAddress = randomSolAddress();
+      document.getElementById('successAddress').innerHTML =
+        `📦 ${fakeAddress.slice(0,8)}...${fakeAddress.slice(-6)} <span style="cursor:pointer;opacity:0.5" onclick="navigator.clipboard.writeText('${fakeAddress}');showToast('Copied!')">📋</span>`;
+
+      document.querySelectorAll('.form-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('successPanel').classList.add('active');
+      document.querySelectorAll('.step').forEach(el => el.classList.add('done'));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetForm() {
+      goToStep(1);
+      document.getElementById('successPanel').classList.remove('active');
+      document.getElementById('panel-1').classList.add('active');
+      document.getElementById('tokenName').value = '';
+      document.getElementById('tokenTicker').value = '';
+      document.getElementById('tokenDesc').value = '';
+      imageDataUrl = null;
+      document.getElementById('uploadPlaceholder').style.display = '';
+      document.getElementById('imagePreview').classList.remove('visible');
+    }
+
+    /* ============================================================
+       OPTIONS
+    ============================================================ */
+    function toggleOption(el, key) {
+      options[key] = !options[key];
+      el.classList.toggle('checked', options[key]);
+    }
+
+    /* ============================================================
+       IMAGE UPLOAD
+    ============================================================ */
+    const imageInput = document.getElementById('imageInput');
+    const uploadZone = document.getElementById('uploadZone');
+
+    imageInput.addEventListener('change', handleFile);
+
+    uploadZone.addEventListener('dragover', e => {
+      e.preventDefault();
+      uploadZone.classList.add('drag-over');
+    });
+    uploadZone.addEventListener('dragleave', () => uploadZone.classList.remove('drag-over'));
+    uploadZone.addEventListener('drop', e => {
+      e.preventDefault();
+      uploadZone.classList.remove('drag-over');
+      if (e.dataTransfer.files[0]) {
+        imageInput.files = e.dataTransfer.files;
+        handleFile();
+      }
+    });
+
+    document.getElementById('changeImg').addEventListener('click', e => {
+      e.stopPropagation();
+      imageInput.click();
+    });
+
+    function handleFile() {
+      const file = imageInput.files[0];
+      if (!file) return;
+      if (file.size > 2 * 1024 * 1024) { showToast('Image too large (max 2 MB)', true); return; }
+      const reader = new FileReader();
+      reader.onload = ev => {
+        imageDataUrl = ev.target.result;
+        document.getElementById('previewImg').src = imageDataUrl;
+        document.getElementById('previewName').textContent = file.name;
+        document.getElementById('uploadPlaceholder').style.display = 'none';
+        document.getElementById('imagePreview').classList.add('visible');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    /* ============================================================
+       CHAR COUNTERS
+    ============================================================ */
+    function attachCounter(inputId, countId, max) {
+      const el = document.getElementById(inputId);
+      const ct = document.getElementById(countId);
+      el.addEventListener('input', () => {
+        ct.textContent = `${el.value.length}/${max}`;
+      });
+    }
+
+    attachCounter('tokenName',   'nameCount',   32);
+    attachCounter('tokenTicker', 'tickerCount', 10);
+    attachCounter('tokenDesc',   'descCount',   300);
+
+    document.getElementById('tokenTicker').addEventListener('input', function() {
+      this.value = this.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+    });
+
+    /* ============================================================
+       WALLET
+    ============================================================ */
+
+    
+    /* ============================================================
+       TOAST
+    ============================================================ */
+    let toastTimer;
+    function showToast(msg, isError = false) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = 'toast' + (isError ? ' error' : '');
+      void el.offsetWidth;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 3000);
+    }
+
+    /* ============================================================
+       UTILS
+    ============================================================ */
+    function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+    function randomSolAddress() {
+      const chars = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
+      return Array.from({ length: 44 }, () => chars[Math.floor(Math.random() * chars.length)]).join('');
+    }
+
+    // ============================================================
+// PHANTOM WALLET — VERSION UNIFIÉE (fonctionne sur toutes les pages)
+// ============================================================
+
+let connectedWallet = null;
+const connectWalletBtn = document.getElementById('connectWalletBtn');
+
+// Vérifie si Phantom est disponible
+function getPhantomProvider() {
+  if ('solana' in window && window.solana?.isPhantom) {
+    return window.solana;
+  }
+  return null;
+}
+
+// Mise à jour visuelle du bouton
+function updateWalletButton(address = null) {
+  if (!connectWalletBtn) return;
+
+  if (address) {
+    const shortAddress = `${address.slice(0, 6)}...${address.slice(-4)}`;
+    connectWalletBtn.innerHTML = `
+      <span style="color:#00ff9f; font-size:0.95rem;">●</span> 
+      ${shortAddress}
+    `;
+    connectWalletBtn.style.background = 'rgba(0, 255, 140, 0.12)';
+    connectWalletBtn.style.border = '1px solid #00ff9f';
+    connectWalletBtn.style.color = '#00ff9f';
+  } else {
+    connectWalletBtn.textContent = 'Connect Wallet';
+    connectWalletBtn.style.background = '';
+    connectWalletBtn.style.border = '';
+    connectWalletBtn.style.color = '';
+  }
+}
+
+// Connexion Phantom
+async function connectPhantomWallet() {
+  const provider = getPhantomProvider();
+
+  if (!provider) {
+    showToast("Phantom Wallet n'est pas installé", true);
+    window.open('https://phantom.app', '_blank');
+    return;
+  }
+
+  try {
+    const resp = await provider.connect();
+    connectedWallet = resp.publicKey.toString();
+walletAddress = connectedWallet;
+
+    updateWalletButton(connectedWallet);
+    localStorage.setItem('connectedWallet', connectedWallet);
+
+    showToast('✅ Wallet connecté avec succès !');
+    console.log('Wallet connecté :', connectedWallet);
+
+  } catch (err) {
+    console.error(err);
+    showToast('Connexion annulée ou refusée', true);
+  }
+}
+
+// Déconnexion
+function disconnectWallet() {
+  const provider = getPhantomProvider();
+  if (provider) provider.disconnect();
+
+  connectedWallet = null;
+  walletAddress = null;
+  localStorage.removeItem('connectedWallet');
+  updateWalletButton(null);
+  showToast('Wallet déconnecté');
+}
+
+// Initialisation globale
+document.addEventListener('DOMContentLoaded', () => {
+  // Restauration de connexion précédente
+  const saved = localStorage.getItem('connectedWallet');
+  if (saved) {
+    connectedWallet = saved;
+    updateWalletButton(saved);
+  }
+
+  // Click sur le bouton (fonctionne sur toutes les pages)
+  if (connectWalletBtn) {
+    connectWalletBtn.addEventListener('click', () => {
+      if (connectedWallet) {
+        if (confirm("Déconnecter le wallet ?")) {
+          disconnectWallet();
+        }
+      } else {
+        connectPhantomWallet();
+      }
+    });
+  }
+
+  // Écouteur changement de compte Phantom
+  if ('solana' in window) {
+    window.solana.on('accountChanged', (publicKey) => {
+      if (publicKey) {
+        connectedWallet = publicKey.toString();
+        walletAddress = connectedWallet;
+      } else {
+        disconnectWallet();
+      }
+    });
+  }
+});
+  </script>
+
+</body>
+</html>
